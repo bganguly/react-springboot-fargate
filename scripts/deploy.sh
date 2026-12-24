@@ -59,7 +59,8 @@ _ensure_ecr() {
 _wait_for_image() {
   echo ""
   echo "[3/5] Verifying ECR image..."
-  _REMOTE_SHA="$(git -C "$ROOT_DIR" ls-remote origin HEAD 2>/dev/null | cut -c1-7)"
+  _CURRENT_BRANCH="$(git -C "$ROOT_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null)"
+  _REMOTE_SHA="$(git -C "$ROOT_DIR" ls-remote origin "refs/heads/${_CURRENT_BRANCH}" 2>/dev/null | cut -c1-7)"
   _DEPLOY_TAG="${_REMOTE_SHA:-$(git -C "$ROOT_DIR" rev-parse --short HEAD 2>/dev/null || echo "latest")}"
 
   printf '  Checking ECR for image %s...\n' "$_DEPLOY_TAG"
@@ -230,7 +231,7 @@ _deploy_frontend() {
     --query "Stacks[0].Outputs[?OutputKey=='FrontendUrl'].OutputValue" --output text)"
 
   local ENV_FILE="${ROOT_DIR}/frontend/.env.production.local"
-  trap 'rm -f "${ENV_FILE}"' EXIT
+  trap '[[ -n "${ENV_FILE:-}" ]] && rm -f "${ENV_FILE}"' EXIT
   printf 'VITE_API_BASE_URL=%s\nVITE_ADMIN_API_URL=%s\n' "${API_HTTPS_URL}" "${ADMIN_API_URL:-}" > "${ENV_FILE}"
   npm --prefix "${ROOT_DIR}/frontend" install
   npm --prefix "${ROOT_DIR}/frontend" run build
