@@ -1,5 +1,7 @@
 # Job Runner — React · Spring Boot · AWS Fargate
 
+> **Branch `jdk-29`** — running on **JDK 29 Early-Access (EA build 3, 2026-12-17)**. The `main` branch targets Java 21. This branch will be merged once JDK 29 reaches GA (projected September 2027).
+
 Full-stack job queue demo: a React UI submits jobs that Spring Boot writes to **DynamoDB** and enqueues on **SQS**; a worker loop transitions each job `PENDING → PROCESSING → COMPLETED`. The ECS Fargate service scales to zero when idle — a **Start Backend** button triggers a Lambda + API Gateway to spin it up (~30–60 s) — keeping the demo free between sessions. Two runtime modes let the same binary run locally without any AWS dependencies.
 
 ---
@@ -155,11 +157,12 @@ local machine
 | Component | Implementation |
 |---|---|
 | **Frontend** | React 18 + TypeScript + Vite; polls `GET /jobs/{id}` on a 1 s interval until terminal state |
-| **Backend** | Spring Boot 3 on ECS Fargate (:8080); two runtime modes: `LOCAL_MEMORY` (dev) and `AWS_DYNAMODB_SQS` (prod) |
+| **Backend** | Spring Boot 4.1 · Java 29 EA on ECS Fargate (:8080); two runtime modes: `LOCAL_MEMORY` (dev) and `AWS_DYNAMODB_SQS` (prod) |
 | **Job store** | DynamoDB `jobs` table keyed on `jobId`; `status` attribute drives the UI state machine |
 | **Async queue** | SQS standard queue + dead-letter queue; Spring Boot worker polls and transitions `PROCESSING → COMPLETED` |
 | **Scale-to-zero** | ECS desired count = 0 at rest; Lambda + API Gateway re-scales on demand and polls ALB health before returning |
 | **Frontend hosting** | S3 static hosting behind CloudFront (HTTPS); Vite build with `VITE_API_BASE_URL` injected at deploy time |
+| **Runtime** | JDK 29 EA (build 3) — Oracle OpenJDK Early-Access tarball fetched and sha256-verified at image build time; no Temurin 29 image exists yet |
 | **Image build** | AWS CodeBuild builds and pushes the Spring Boot image to ECR from a source zip — no local Docker needed |
 | **IaC** | CloudFormation — VPC, DynamoDB, SQS, ECS cluster + Fargate task, ALB, IAM, CloudWatch logs |
 
