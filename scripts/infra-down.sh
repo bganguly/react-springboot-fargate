@@ -3,11 +3,11 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REGION="${REGION:-us-east-1}"
-BACKEND_STACK="${BACKEND_STACK:-aws-springboot-backend}"
-APPRUNNER_STACK="${APPRUNNER_STACK:-aws-springboot-apprunner}"
-ADMIN_STACK="${ADMIN_STACK:-aws-springboot-admin}"
-FRONTEND_STACK="${FRONTEND_STACK:-aws-springboot-frontend}"
-ECS_CLUSTER="aws-springboot-jobs"
+BACKEND_STACK="${BACKEND_STACK:-react-springboot-fargate-backend}"
+APPRUNNER_STACK="${APPRUNNER_STACK:-react-springboot-fargate-apprunner}"
+ADMIN_STACK="${ADMIN_STACK:-react-springboot-fargate-admin}"
+FRONTEND_STACK="${FRONTEND_STACK:-react-springboot-fargate-frontend}"
+ECS_CLUSTER="react-springboot-fargate-jobs"
 
 ACCOUNT_ID=""
 _TARGET=""
@@ -147,9 +147,9 @@ _teardown_cloud() {
   _delete_stack "$APPRUNNER_STACK"
 
   bold 'Cleaning up ECR and CodeBuild...'
-  aws ecr delete-repository --repository-name aws-springboot-jobs --force --region "$REGION" \
+  aws ecr delete-repository --repository-name react-springboot-fargate-jobs --force --region "$REGION" \
     >/dev/null 2>/dev/null && green '  ECR repository deleted' || dim '  ECR not found'
-  aws codebuild delete-project --name aws-springboot-image-build --region "$REGION" \
+  aws codebuild delete-project --name react-springboot-fargate-image-build --region "$REGION" \
     >/dev/null 2>/dev/null && green '  CodeBuild project deleted' || dim '  CodeBuild not found'
 
   bold 'Emptying and deleting S3 buckets...'
