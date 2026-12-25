@@ -1,18 +1,18 @@
 # Job Runner — React · Spring Boot · AWS Fargate
 
-> **Branch `jdk-29`** — running on **JDK 29 Early-Access (EA build 3, 2026-12-17)**. The `main` branch targets Java 21. This branch will be merged once JDK 29 reaches GA (projected September 2027).
-
 Full-stack job queue demo: a React UI submits jobs that Spring Boot writes to **DynamoDB** and enqueues on **SQS**; a worker loop transitions each job `PENDING → PROCESSING → COMPLETED`. The ECS Fargate service scales to zero when idle — a **Start Backend** button triggers a Lambda + API Gateway to spin it up (~30–60 s) — keeping the demo free between sessions. Two runtime modes let the same binary run locally without any AWS dependencies.
+
+> Running on **JDK 29 Early-Access (EA build 3, 2026-12-17)**. The `jdk-21` branch targets Java 21. This branch will be merged once JDK 29 reaches GA (projected September 2027).
 
 ---
 
-## Live Service
+## Live Demo
 
 | Endpoint | URL |
 |---|---|
 | **App** | available on demand |
 | **API** | available on demand |
-| **Portfolio demo** | https://bganguly.github.io/#job_runner |
+| **Portfolio** | https://bganguly.github.io/#job_runner |
 
 > ECS Fargate scales to zero when idle; click **Start Backend** to wake it (~30–60 s).
 
