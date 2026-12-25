@@ -2,7 +2,7 @@
 
 A React UI submits jobs through **CloudFront → ALB → ECS Fargate**, where a Spring Boot service writes each job to **DynamoDB** and enqueues it on **SQS**. An in-process worker loop drives the state machine: `PENDING → PROCESSING → COMPLETED`. To avoid paying for an always-on container, the Fargate service scales to zero at rest — a **Start Backend** button invokes a Lambda that calls `update-service --desired-count 1`, polls ALB target health, and reloads the UI once the container is live (~30–60 s). The same Spring Boot binary runs in `LOCAL_MEMORY` mode locally with no AWS dependencies.
 
-> Running on **JDK 29 Early-Access (EA build 3, 2026-12-17)**. The `jdk-21` branch targets Java 21. This branch will be merged once JDK 29 reaches GA (projected September 2027).
+> Running on **JDK 29 Early-Access (EA build 3, 2026-12-17)**. The [`jdk-21`](https://github.com/bganguly/react-springboot-fargate/tree/jdk-21) branch is the original older branch targeting Java 21. This branch will be merged once JDK 29 reaches GA (projected September 2027).
 
 ---
 
