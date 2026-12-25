@@ -131,6 +131,16 @@ _teardown_cloud() {
     green '  ECS desired-count set to 0'
   fi
 
+  bold 'Emptying S3 buckets before stack deletion...'
+  for _bucket in "$BUILD_BUCKET" "$SITE_BUCKET"; do
+    if aws s3api head-bucket --bucket "$_bucket" >/dev/null 2>&1; then
+      aws s3 rm "s3://${_bucket}" --recursive >/dev/null 2>/dev/null || true
+      green "  Emptied $_bucket"
+    else
+      dim "  $_bucket not found, skipping"
+    fi
+  done
+
   _delete_stack "$FRONTEND_STACK"
   _delete_stack "$ADMIN_STACK"
   _delete_stack "$BACKEND_STACK"
