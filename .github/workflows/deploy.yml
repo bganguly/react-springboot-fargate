@@ -2,7 +2,7 @@ name: Build and push to ECR
 
 on:
   push:
-    branches: [main, jdk-29]
+    branches: [main, jdk-21]
   workflow_dispatch:
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
       - name: Build and push backend image
         env:
           REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          REPO: aws-springboot-jobs
+          REPO: react-springboot-fargate-jobs
           SHA: ${{ github.sha }}
         run: |
           SHORT_SHA="${SHA::7}"
