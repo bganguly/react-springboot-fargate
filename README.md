@@ -1,6 +1,6 @@
 # Job Runner — React · Spring Boot · AWS Fargate
 
-Demonstrates how a job submitted from a React UI travels through **CloudFront → ALB → ECS Fargate** to a Spring Boot service on **JDK 29 Early-Access**, gets persisted in **DynamoDB**, and transitions `PENDING → PROCESSING → COMPLETED` via an async **SQS** consumer — all visible in real time. The Fargate service scales to zero when idle; a **Start Backend** button wakes it via Lambda (~30–60 s). The same binary runs in `LOCAL_MEMORY` mode locally with no AWS dependencies.
+Demonstrates how a job submitted from a React UI travels through **CloudFront → ALB → ECS Fargate** to a Spring Boot service on **JDK 29 Early-Access**, gets persisted in **DynamoDB**, and transitions `PENDING → PROCESSING → COMPLETED` via an async **SQS** consumer — all visible in real time. The Fargate service scales to zero when idle. The same binary runs in `LOCAL_MEMORY` mode locally with no AWS dependencies.
 
 > Running on **JDK 29 Early-Access (EA build 3, 2026-12-17)**. The [`jdk-21`](https://github.com/bganguly/react-springboot-fargate/tree/jdk-21) branch is the original older branch targeting Java 21. This branch will be merged once JDK 29 reaches GA (projected September 2027).
 
@@ -14,7 +14,7 @@ Demonstrates how a job submitted from a React UI travels through **CloudFront �
 | **API** | available on demand |
 | **Portfolio** | https://bganguly.github.io/#job_runner |
 
-> ECS Fargate scales to zero when idle; click **Start Backend** to wake it (~30–60 s).
+> ECS Fargate scales to zero when idle; infrastructure is on demand.
 
 ---
 
