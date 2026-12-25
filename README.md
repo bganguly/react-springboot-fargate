@@ -186,9 +186,15 @@ Backend image build/push runs in AWS CodeBuild — local Docker is not required.
 
 Spring Boot logs the JVM version on startup. The screenshot below was captured live from the ECS Fargate task (`2026-12-24`) via AWS CloudWatch Logs (`/ecs/aws-springboot-jobs`):
 
-![CloudWatch log showing Java 29-ea](assets/screenshots/cloudwatch-jdk29.jpg)
+**Terminal (AWS CLI grep):**
 
-The highlighted phrase `using Java 29-ea` is the unmodified Spring Boot startup banner written by `ApplicationContext`, not by any application code — the JVM version string comes directly from `System.getProperty("java.version")` at runtime.
+![CloudWatch log — terminal](assets/screenshots/cloudwatch-jdk29.jpg)
+
+**AWS CloudWatch Console:**
+
+![CloudWatch console — Java 29-ea startup](assets/screenshots/cloudwatch-console-jdk29.jpg)
+
+The `using Java 29-ea` string in the startup line is the unmodified Spring Boot banner written by `ApplicationContext`, not by any application code — the JVM version comes directly from `System.getProperty("java.version")` at runtime.
 
 ---
 
