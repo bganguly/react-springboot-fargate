@@ -1,6 +1,6 @@
 # Job Runner — React · Spring Boot · AWS Fargate
 
-Submit a job from the React UI and watch it transition `PENDING → PROCESSING → COMPLETED` in real time — driven by a Spring Boot service on **JDK 29 Early-Access** running behind **CloudFront → ALB → ECS Fargate**, with state persisted in **DynamoDB** and async processing via an **SQS** consumer. The Fargate service scales to zero at rest — a **Start Backend** button invokes a Lambda that calls `update-service --desired-count 1`, polls ALB target health, and reloads the UI once the container is live (~30–60 s). The same binary runs in `LOCAL_MEMORY` mode locally with no AWS dependencies.
+Submit a job from the React UI and watch it transition `PENDING → PROCESSING → COMPLETED` in real time — driven by a Spring Boot service on **JDK 29 Early-Access** running behind **CloudFront → ALB → ECS Fargate**, with state persisted in **DynamoDB** and async processing via an **SQS** consumer. The Fargate service scales to zero when idle; a **Start Backend** button wakes it via Lambda (~30–60 s). The same binary runs in `LOCAL_MEMORY` mode locally with no AWS dependencies.
 
 > Running on **JDK 29 Early-Access (EA build 3, 2026-12-17)**. The [`jdk-21`](https://github.com/bganguly/react-springboot-fargate/tree/jdk-21) branch is the original older branch targeting Java 21. This branch will be merged once JDK 29 reaches GA (projected September 2027).
 
